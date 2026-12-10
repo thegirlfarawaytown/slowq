@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        TODO(namespace): groupId io.github.thegirlfarawaytown 为占位命名空间，
+        发布到 Maven Central 前需替换为拥有所有权的真实 groupId，
+        并同步修改各模块 <parent> 中的 groupId、包名 io.github.thegirlfarawaytown.* 与 README。
+    -->
+    <groupId>io.github.thegirlfarawaytown</groupId>
+    <artifactId>slowq-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>slowq</name>
+    <description>Offline SQL slow-query log analyzer: normalize, fingerprint, aggregate and rank slow SQL.</description>
+
+    <modules>
+        <module>slowq-core</module>
+        <module>slowq-input-mysql</module>
+        <module>slowq-cli</module>
+        <module>slowq-samples</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Java 8 基线，风格对齐 log-mask；JDK 21+ 请改用 <release>8</release>。 -->
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+
+        <!-- Boot BOM 仅用于版本锁定（junit 等），运行时不引入 Spring。 -->
+        <spring-boot.version>2.7.18</spring-boot.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- 统一 Jack / junit 等第三方版本，仅 BOM，不参与运行时。 -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- 自研模块 -->
+            <dependency>
+                <groupId>io.github.thegirlfarawaytown</groupId>
+                <artifactId>slowq-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.thegirlfarawaytown</groupId>
+                <artifactId>slowq-input-mysql</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.thegirlfarawaytown</groupId>
+                <artifactId>slowq-cli</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
