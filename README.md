@@ -156,6 +156,16 @@ M2 接入 Druid AST 时无需改动 core 其他模块。
 mvn clean test        # 编译 + 全部测试
 ```
 
+## 🔗 相关项目
+
+同一系列的小而美 Java 组件（都是 Java 8 起步、Maven 多模块、单 jar 可用）：
+
+| 项目 | 说明 |
+| --- | --- |
+| [log-mask](https://github.com/thegirlfarawaytown/log-mask) | 日志脱敏：零侵入拦截日志输出，多框架 / 多策略 / SPI 扩展 |
+| [idempotent](https://github.com/thegirlfarawaytown/idempotent) | 注解式幂等：`@Idempotent` 一行注解防重复提交，内存 / Redis 双实现 |
+| **slowq**（本项目） | 离线 SQL 慢查询分析：慢日志归一化成指纹，输出 TopN 报告 |
+
 ## 📄 License
 
-[Apache License 2.0](./LICENSE) © 2026 slowq
+[Apache License 2.0](./LICENSE) © 2026 thegirlfarawaytown
